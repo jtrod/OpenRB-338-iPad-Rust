@@ -1,0 +1,33 @@
+[package]
+name = "orb-ios"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "The iPad app's Rust side: the engine, the player and the panel behind a C interface"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+orb-engine = { path = "../orb-engine" }
+orb-player = { path = "../orb-player" }
+rbs = { path = "../rbs" }
+rbm = { path = "../rbm" }
+# the Kit of a chosen mod, as orb-ui names it
+orb-cli = { path = "../orb-cli", default-features = false }
+# without `app`: no eframe; the panel is drawn on the app's own Metal layer
+orb-ui = { path = "../orb-ui", default-features = false }
+# the panel's renderer on the app's CAMetalLayer: egui-wgpu as eframe and the
+# plugin use it, at the workspace's locked versions
+egui = "0.37.0"
+egui_extras = "0.37.0"
+egui-wgpu = { version = "0.37.0", default-features = false }
+# Metal only: the backend egui-wgpu leaves out without its default features
+wgpu = { version = "30.0", default-features = false, features = ["metal", "std", "wgsl"] }
+pollster = "0.4.0"
+
+[dev-dependencies]
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3.27.0"

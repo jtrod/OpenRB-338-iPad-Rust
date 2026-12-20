@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json",
+  "device": "303",
+  "length": 16,
+  "shuffle": false,
+  "steps": ["Av!", "Av", "A", "Av", ".", "Av~", "C", "Av",
+            "Av!", ".", "Gv", "Av", "A!", ".", "Ev~", "Gv"]
+}

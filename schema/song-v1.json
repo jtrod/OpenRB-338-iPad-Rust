@@ -1,0 +1,1575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pingw33n.github.io/OpenRB-338/schema/song-v1.json",
+  "title": "OpenRB-338 song",
+  "description": "A ReBirth RB-338 song as readable JSON (orb to-json, orb from-json). Every key but $schema may be omitted: it then takes a new song's value, or with orb from-json --merge-onto the base song's. docs/song_json.md describes every field.",
+  "type": "object",
+  "required": [
+    "$schema"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "const": "https://pingw33n.github.io/OpenRB-338/schema/song-v1.json"
+    },
+    "info": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 400,
+          "pattern": "^[\\u0001-\\u00ff]*$",
+          "description": "\\n is a line break"
+        },
+        "web_page": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        },
+        "show_on_open": {
+          "$ref": "#/$defs/bool8"
+        },
+        "copyright": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mod": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        },
+        "ftp": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        },
+        "www": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[\\u0001-\\u00ff]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "global": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "pattern",
+                "song"
+              ]
+            },
+            {
+              "$ref": "#/$defs/byte"
+            }
+          ]
+        },
+        "tempo": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "beats per minute, at most 3 decimals"
+        },
+        "shuffle": {
+          "$ref": "#/$defs/byte"
+        },
+        "vintage": {
+          "$ref": "#/$defs/bool8"
+        },
+        "loop": {
+          "type": "object",
+          "properties": {
+            "on": {
+              "$ref": "#/$defs/bool8"
+            },
+            "start": {
+              "$ref": "#/$defs/position"
+            },
+            "end": {
+              "$ref": "#/$defs/position"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "mixer": {
+      "type": "object",
+      "properties": {
+        "master": {
+          "$ref": "#/$defs/byte"
+        },
+        "comp": {
+          "anyOf": [
+            {
+              "enum": [
+                "off",
+                "master",
+                "303-1",
+                "303-2",
+                "808",
+                "909"
+              ]
+            },
+            {
+              "$ref": "#/$defs/byte"
+            }
+          ]
+        },
+        "pcf": {
+          "anyOf": [
+            {
+              "enum": [
+                "off",
+                "303-1",
+                "303-2",
+                "808",
+                "909"
+              ]
+            },
+            {
+              "$ref": "#/$defs/byte"
+            }
+          ]
+        },
+        "channels": {
+          "type": "object",
+          "properties": {
+            "303-1": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "$ref": "#/$defs/bool8"
+                },
+                "level": {
+                  "$ref": "#/$defs/byte"
+                },
+                "pan": {
+                  "$ref": "#/$defs/byte"
+                },
+                "delay_send": {
+                  "$ref": "#/$defs/byte"
+                },
+                "dist": {
+                  "$ref": "#/$defs/bool8"
+                }
+              },
+              "additionalProperties": false
+            },
+            "303-2": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "$ref": "#/$defs/bool8"
+                },
+                "level": {
+                  "$ref": "#/$defs/byte"
+                },
+                "pan": {
+                  "$ref": "#/$defs/byte"
+                },
+                "delay_send": {
+                  "$ref": "#/$defs/byte"
+                },
+                "dist": {
+                  "$ref": "#/$defs/bool8"
+                }
+              },
+              "additionalProperties": false
+            },
+            "808": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "$ref": "#/$defs/bool8"
+                },
+                "level": {
+                  "$ref": "#/$defs/byte"
+                },
+                "pan": {
+                  "$ref": "#/$defs/byte"
+                },
+                "delay_send": {
+                  "$ref": "#/$defs/byte"
+                },
+                "dist": {
+                  "$ref": "#/$defs/bool8"
+                }
+              },
+              "additionalProperties": false
+            },
+            "909": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "$ref": "#/$defs/bool8"
+                },
+                "level": {
+                  "$ref": "#/$defs/byte"
+                },
+                "pan": {
+                  "$ref": "#/$defs/byte"
+                },
+                "delay_send": {
+                  "$ref": "#/$defs/byte"
+                },
+                "dist": {
+                  "$ref": "#/$defs/bool8"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "delay": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "steps": {
+              "$ref": "#/$defs/byte"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "triplets",
+                    "sixteenths"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/byte"
+                }
+              ]
+            },
+            "feedback": {
+              "$ref": "#/$defs/byte"
+            },
+            "pan": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "additionalProperties": false
+        },
+        "pcf": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "frequency": {
+              "$ref": "#/$defs/byte"
+            },
+            "resonance": {
+              "$ref": "#/$defs/byte"
+            },
+            "amount": {
+              "$ref": "#/$defs/byte"
+            },
+            "wave": {
+              "$ref": "#/$defs/byte"
+            },
+            "decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "bandpass",
+                    "lowpass"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/byte"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "dist": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "amount": {
+              "$ref": "#/$defs/byte"
+            },
+            "shape": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "additionalProperties": false
+        },
+        "comp": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "amount": {
+              "$ref": "#/$defs/byte"
+            },
+            "threshold": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "devices": {
+      "type": "object",
+      "properties": {
+        "303-1": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "pattern": {
+              "$ref": "#/$defs/patternName"
+            },
+            "tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "cutoff": {
+              "$ref": "#/$defs/byte"
+            },
+            "resonance": {
+              "$ref": "#/$defs/byte"
+            },
+            "env_mod": {
+              "$ref": "#/$defs/byte"
+            },
+            "decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "accent": {
+              "$ref": "#/$defs/byte"
+            },
+            "waveform": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "saw",
+                    "square"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/byte"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "303-2": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "pattern": {
+              "$ref": "#/$defs/patternName"
+            },
+            "tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "cutoff": {
+              "$ref": "#/$defs/byte"
+            },
+            "resonance": {
+              "$ref": "#/$defs/byte"
+            },
+            "env_mod": {
+              "$ref": "#/$defs/byte"
+            },
+            "decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "accent": {
+              "$ref": "#/$defs/byte"
+            },
+            "waveform": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "saw",
+                    "square"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/byte"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "808": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "pattern": {
+              "$ref": "#/$defs/patternName"
+            },
+            "accent_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_tone": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_tone": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_snappy": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_tuning": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_selector": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_tuning": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_selector": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_tuning": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_selector": {
+              "$ref": "#/$defs/byte"
+            },
+            "rim_shot_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "rim_shot_selector": {
+              "$ref": "#/$defs/byte"
+            },
+            "clap_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "clap_selector": {
+              "$ref": "#/$defs/byte"
+            },
+            "cow_bell_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "cymbal_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "cymbal_tone": {
+              "$ref": "#/$defs/byte"
+            },
+            "cymbal_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "open_hihat_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "open_hihat_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "closed_hihat_level": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "additionalProperties": false
+        },
+        "909": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "$ref": "#/$defs/bool8"
+            },
+            "pattern": {
+              "$ref": "#/$defs/patternName"
+            },
+            "accent_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_attack": {
+              "$ref": "#/$defs/byte"
+            },
+            "bass_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_tone": {
+              "$ref": "#/$defs/byte"
+            },
+            "snare_snappy": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "low_tom_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "mid_tom_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "hi_tom_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "rim_shot_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "clap_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "hihat_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "closed_hihat_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "open_hihat_decay": {
+              "$ref": "#/$defs/byte"
+            },
+            "crash_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "crash_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "ride_level": {
+              "$ref": "#/$defs/byte"
+            },
+            "ride_tune": {
+              "$ref": "#/$defs/byte"
+            },
+            "flam_interval": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "patterns": {
+      "type": "object",
+      "properties": {
+        "303-1": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-D][1-8]$"
+          },
+          "additionalProperties": {
+            "$ref": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json#/$defs/pattern303"
+          }
+        },
+        "303-2": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-D][1-8]$"
+          },
+          "additionalProperties": {
+            "$ref": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json#/$defs/pattern303"
+          }
+        },
+        "808": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-D][1-8]$"
+          },
+          "additionalProperties": {
+            "$ref": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json#/$defs/pattern808"
+          }
+        },
+        "909": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-D][1-8]$"
+          },
+          "additionalProperties": {
+            "$ref": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json#/$defs/pattern909"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "song": {
+      "type": "object",
+      "properties": {
+        "mixer": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "comp": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "off",
+                      "master",
+                      "303-1",
+                      "303-2",
+                      "808",
+                      "909"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                ]
+              },
+              "pcf": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "off",
+                      "303-1",
+                      "303-2",
+                      "808",
+                      "909"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                ]
+              },
+              "303-1.level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-1.pan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-1.delay_send": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-1.dist": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "303-2.level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-2.pan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-2.delay_send": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "303-2.dist": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "808.level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "808.pan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "808.delay_send": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "808.dist": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "909.level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "909.pan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "909.delay_send": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "909.dist": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "303-1": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "pattern": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-D][1-8]$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  }
+                ]
+              },
+              "tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cutoff": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "resonance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "env_mod": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "accent": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "waveform": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "saw",
+                      "square"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "303-2": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "pattern": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-D][1-8]$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  }
+                ]
+              },
+              "tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cutoff": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "resonance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "env_mod": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "accent": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "waveform": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "saw",
+                      "square"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "808": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "pattern": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-D][1-8]$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  }
+                ]
+              },
+              "accent_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_tone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_tone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_snappy": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_tuning": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_selector": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_tuning": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_selector": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_tuning": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_selector": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "rim_shot_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "rim_shot_selector": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "clap_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "clap_selector": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cow_bell_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cymbal_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cymbal_tone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "cymbal_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "open_hihat_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "open_hihat_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "closed_hihat_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "909": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "pattern": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-D][1-8]$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  }
+                ]
+              },
+              "accent_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_attack": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "bass_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_tone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "snare_snappy": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "low_tom_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mid_tom_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hi_tom_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "rim_shot_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "clap_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "hihat_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "closed_hihat_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "open_hihat_decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "crash_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "crash_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "ride_level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "ride_tune": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "flam_interval": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "delay": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "triplets",
+                      "sixteenths"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "feedback": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "pan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "dist": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "shape": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "pcf": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "frequency": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "resonance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "wave": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "decay": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "bandpass",
+                      "lowpass"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "comp": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/position"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "byte": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "bool8": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/byte"
+        }
+      ]
+    },
+    "patternName": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-D][1-8]$"
+        },
+        {
+          "$ref": "#/$defs/byte"
+        }
+      ]
+    },
+    "position": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.([1-9]|1[0-6])\\+?$",
+      "description": "bar.step: the bar from 1, the step 1 to 16 (a 16th note), + for the second 32nd of the step."
+    }
+  }
+}

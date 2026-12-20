@@ -1,0 +1,47 @@
+[package]
+name = "orb-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "orb_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "orb"
+path = "src/main.rs"
+required-features = ["cli"]
+
+# `cli`: the `orb` binary's own dependencies; `ogg`: the Ogg Vorbis encoder (libvorbis, C, which
+# does not build for wasm32-unknown-unknown). Both are default. The UI's web build (task-172)
+# takes the library without them, and `encode` refuses Ogg there.
+[features]
+default = ["cli", "ogg"]
+cli = ["ogg", "dep:clap", "dep:claxon", "dep:ctrlc", "dep:image"]
+ogg = ["dep:vorbis_rs"]
+
+[dependencies]
+rbs = { path = "../rbs" }
+orb-engine = { path = "../orb-engine" }
+rbm = { path = "../rbm" }
+clap = { version = "4.6.7", features = ["derive"], optional = true }
+flacenc = "0.5.1"
+vorbis_rs = { version = "0.5.6", optional = true }
+# orb compare: the FLAC references, the manifest and the WAVs' sha256.
+claxon = { version = "0.4.3", optional = true }
+serde_json = "1.0.154"
+sha2 = "0.10"
+cab = "=0.6.0"
+ctrlc = { version = "3.5.2", optional = true }
+# orb mod pack-standard-1x (task-368): the Lanczos resize and the JPEG encoder; orb-ui has the
+# same version.
+image = { version = "0.25", default-features = false, features = ["jpeg"], optional = true }
+
+[dev-dependencies]
+# The gated tests' external inputs (task-121); a dev-dependency cycle (it uses orb_cli::cd).
+orb-testkit = { path = "../orb-testkit" }
+tempfile = "3.27.0"
+# JSON Schema draft 2020-12, for the song and pattern schemas (task-319).
+boon = "0.6.1"

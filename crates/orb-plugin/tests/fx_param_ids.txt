@@ -1,0 +1,19 @@
+OpenRB-338 PCF	pcf.on	PCF On	0..1	1	stepped
+OpenRB-338 PCF	pcf.frequency	PCF Frequency	0..127	70	continuous
+OpenRB-338 PCF	pcf.resonance	PCF Resonance	0..127	64	continuous
+OpenRB-338 PCF	pcf.amount	PCF Amount	0..127	40	continuous
+OpenRB-338 PCF	pcf.wave	PCF Wave	0..54	24	stepped
+OpenRB-338 PCF	pcf.decay	PCF Decay	0..127	90	continuous
+OpenRB-338 PCF	pcf.lowpass	PCF Low-Pass	0..1	1	stepped
+OpenRB-338 Distortion	dist.on	Distortion On	0..1	1	stepped
+OpenRB-338 Distortion	dist.amount	Distortion Amount	0..127	70	continuous
+OpenRB-338 Distortion	dist.shape	Distortion Shape	0..127	0	continuous
+OpenRB-338 Delay	delay.on	Delay On	0..1	1	stepped
+OpenRB-338 Delay	delay.steps	Delay Steps	1..32	3	stepped
+OpenRB-338 Delay	delay.sixteenths	Delay Sixteenths	0..1	1	stepped
+OpenRB-338 Delay	delay.feedback	Delay Feedback	0..127	80	continuous
+OpenRB-338 Delay	delay.pan	Delay Pan	0..127	64	continuous
+OpenRB-338 Compressor	comp.on	Compressor On	0..1	1	stepped
+OpenRB-338 Compressor	comp.ratio	Compressor Ratio	0..127	70	continuous
+OpenRB-338 Compressor	comp.threshold	Compressor Threshold	0..127	64	continuous
+OpenRB-338 Compressor	comp.link	Compressor Stereo Link	0..1	0	stepped

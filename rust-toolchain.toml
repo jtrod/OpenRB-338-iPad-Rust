@@ -1,0 +1,7 @@
+[toolchain]
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]
+# The web engine (task-169, docs/building.md "The wasm build"): orb-engine, rbs and rbm build for
+# wasm32-unknown-unknown, and scripts/wasm-check.sh renders the corpus on wasm32-wasip1. The
+# iPad app builds for the iOS device and simulator targets.
+targets = ["wasm32-unknown-unknown", "wasm32-wasip1", "aarch64-apple-ios", "aarch64-apple-ios-sim"]

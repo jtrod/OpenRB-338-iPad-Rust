@@ -1,0 +1,35 @@
+# IDA databases of the original program are made from copyrighted files: never in git. This
+# also covers IDA's working files of an open database (unpacked from the .i64)
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.$$$
+*.i64
+*.idb
+
+# Rust build output
+/target/
+
+# Agent worktrees, editor and OS files
+.claude/worktrees/
+.idea/
+.vscode/
+.DS_Store
+
+# rbhost build output (tools/rbhost/build.sh)
+/tools/rbhost/build/
+
+# Python bytecode caches
+__pycache__/
+
+# Disassembly listings of the original (llvm-objdump output), local only
+/text.s
+*.asm
+
+# Packages built by scripts/ (task-108)
+/dist/
+
+# The Pages site built by tools/build_site.py (task-212)
+/_site/

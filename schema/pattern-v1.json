@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json",
+  "title": "OpenRB-338 pattern (Edit > Copy Pattern)",
+  "description": "One pattern of a 303, an 808 or a 909, the text of OpenRB-338's Edit > Copy Pattern. Without $schema and device it is the pattern object of a song document (song-v1.json). docs/song_json.md describes every field.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "const": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json"
+        },
+        "device": {
+          "const": "303"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "steps": {
+          "$ref": "#/$defs/steps303"
+        }
+      },
+      "required": [
+        "$schema",
+        "device"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "const": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json"
+        },
+        "device": {
+          "const": "808"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "lanes": {
+          "$ref": "#/$defs/lanes808"
+        }
+      },
+      "required": [
+        "$schema",
+        "device"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "const": "https://pingw33n.github.io/OpenRB-338/schema/pattern-v1.json"
+        },
+        "device": {
+          "const": "909"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "lanes": {
+          "$ref": "#/$defs/lanes909"
+        }
+      },
+      "required": [
+        "$schema",
+        "device"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "step303": {
+      "type": "string",
+      "pattern": "^(\\.|\\.?(C#|D#|F#|G#|A#|Db|Eb|Gb|Ab|Bb|C'|[CDEFGAB])(\\^|v|!|~|\\^v|\\^!|\\^~|v\\^|v!|v~|!\\^|!v|!~|~\\^|~v|~!|\\^v!|\\^v~|\\^!v|\\^!~|\\^~v|\\^~!|v\\^!|v\\^~|v!\\^|v!~|v~\\^|v~!|!\\^v|!\\^~|!v\\^|!v~|!~\\^|!~v|~\\^v|~\\^!|~v\\^|~v!|~!\\^|~!v|\\^v!~|\\^v~!|\\^!v~|\\^!~v|\\^~v!|\\^~!v|v\\^!~|v\\^~!|v!\\^~|v!~\\^|v~\\^!|v~!\\^|!\\^v~|!\\^~v|!v\\^~|!v~\\^|!~\\^v|!~v\\^|~\\^v!|~\\^!v|~v\\^!|~v!\\^|~!\\^v|~!v\\^)?)$",
+      "description": "A 303 step: [.]NOTE[^][v][!][~]. NOTE is C C# D D# E F F# G G# A A# B C' (or Db Eb Gb Ab Bb); ^ up an octave, v down an octave, ! accent, ~ slide; a leading . is a pause that keeps its note and marks; . alone is an empty pause."
+    },
+    "steps303": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step303"
+      },
+      "minItems": 16,
+      "maxItems": 16
+    },
+    "lane808": {
+      "type": "string",
+      "pattern": "^( *[.x]){16} *$",
+      "description": "16 steps: . off, x on; spaces are ignored."
+    },
+    "lane909": {
+      "type": "string",
+      "pattern": "^( *[.xXfFg]){16} *$",
+      "description": "16 steps: . off, x low, X high, f low flam, F high flam, g the flam alone; spaces are ignored."
+    },
+    "lane909ac": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^( *[.xX]){16} *$",
+          "description": "16 steps of the accent: . off, x byte 1, X byte 2 (the panel's accent)."
+        },
+        {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  ".",
+                  "x",
+                  "X"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            ]
+          },
+          "description": "16 steps, a number for an accent byte other than 0, 1, 2."
+        }
+      ]
+    },
+    "shuffle": {
+      "type": "boolean"
+    },
+    "lanes808": {
+      "type": "object",
+      "properties": {
+        "ac": {
+          "$ref": "#/$defs/lane808"
+        },
+        "bd": {
+          "$ref": "#/$defs/lane808"
+        },
+        "sd": {
+          "$ref": "#/$defs/lane808"
+        },
+        "lt": {
+          "$ref": "#/$defs/lane808"
+        },
+        "mt": {
+          "$ref": "#/$defs/lane808"
+        },
+        "ht": {
+          "$ref": "#/$defs/lane808"
+        },
+        "rs": {
+          "$ref": "#/$defs/lane808"
+        },
+        "cp": {
+          "$ref": "#/$defs/lane808"
+        },
+        "cb": {
+          "$ref": "#/$defs/lane808"
+        },
+        "cy": {
+          "$ref": "#/$defs/lane808"
+        },
+        "oh": {
+          "$ref": "#/$defs/lane808"
+        },
+        "ch": {
+          "$ref": "#/$defs/lane808"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lanes909": {
+      "type": "object",
+      "properties": {
+        "ac": {
+          "$ref": "#/$defs/lane909ac"
+        },
+        "bd": {
+          "$ref": "#/$defs/lane909"
+        },
+        "sd": {
+          "$ref": "#/$defs/lane909"
+        },
+        "lt": {
+          "$ref": "#/$defs/lane909"
+        },
+        "mt": {
+          "$ref": "#/$defs/lane909"
+        },
+        "ht": {
+          "$ref": "#/$defs/lane909"
+        },
+        "rs": {
+          "$ref": "#/$defs/lane909"
+        },
+        "cp": {
+          "$ref": "#/$defs/lane909"
+        },
+        "ch": {
+          "$ref": "#/$defs/lane909"
+        },
+        "oh": {
+          "$ref": "#/$defs/lane909"
+        },
+        "cc": {
+          "$ref": "#/$defs/lane909"
+        },
+        "rc": {
+          "$ref": "#/$defs/lane909"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pattern303": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "steps": {
+          "$ref": "#/$defs/steps303"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pattern808": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "lanes": {
+          "$ref": "#/$defs/lanes808"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pattern909": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "shuffle": {
+          "$ref": "#/$defs/shuffle"
+        },
+        "lanes": {
+          "$ref": "#/$defs/lanes909"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
